@@ -58,7 +58,15 @@ def logout_view(request):
 
 # Post Views
 def home_view(request):
-    posts = Post.objects.filter(status='published').annotate(
+    category = request.GET.get('category')
+
+    posts = Post.objects.filter(status='published')
+
+    # Filter by category if provided
+    if category and category != 'all':
+        posts = posts.filter(category=category)
+
+    posts = posts.annotate(
         comment_count=Count('comments'),
         like_count=Count('likes')
     ).select_related('author')
@@ -67,7 +75,14 @@ def home_view(request):
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
-    return render(request, 'blog/home.html', {'page_obj': page_obj})
+    # Get all categories for filter buttons
+    categories = Post.CATEGORY_CHOICES
+
+    return render(request, 'blog/home.html', {
+        'page_obj': page_obj,
+        'categories': categories,
+        'selected_category': category or 'all'
+    })
 
 
 def post_detail_view(request, slug):

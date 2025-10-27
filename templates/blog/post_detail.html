@@ -9,6 +9,28 @@
         <!-- Post -->
         <article class="card shadow-sm mb-2">
             <div class="card-body">
+                <div class="mb-3">
+                    <span class="badge
+                        {% if post.category == 'tech' %}bg-primary
+                        {% elif post.category == 'politics' %}bg-danger
+                        {% elif post.category == 'life' %}bg-success
+                        {% elif post.category == 'advice' %}bg-info
+                        {% else %}bg-secondary
+                        {% endif %} fs-6">
+                        {% if post.category == 'tech' %}
+                            <i class="bi bi-cpu"></i>
+                        {% elif post.category == 'politics' %}
+                            <i class="bi bi-megaphone"></i>
+                        {% elif post.category == 'life' %}
+                            <i class="bi bi-heart"></i>
+                        {% elif post.category == 'advice' %}
+                            <i class="bi bi-lightbulb"></i>
+                        {% else %}
+                            <i class="bi bi-three-dots"></i>
+                        {% endif %}
+                        {{ post.get_category_display }}
+                    </span>
+                </div>
                 <h1 class="card-title display-5 fw-bold">{{ post.title }}</h1>
 
                 <div class="text-muted mb-4">

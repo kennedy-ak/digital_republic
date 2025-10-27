@@ -40,10 +40,19 @@ class Post(models.Model):
         ('published', 'Published'),
     ]
 
+    CATEGORY_CHOICES = [
+        ('tech', 'Technology'),
+        ('politics', 'Politics'),
+        ('life', 'Life'),
+        ('advice', 'Advice'),
+        ('others', 'Others'),
+    ]
+
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=200, unique=True)
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='posts')
     content = models.TextField()
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='tech')
     image = models.ImageField(upload_to='post_images/', blank=True, null=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='draft')
     created_at = models.DateTimeField(default=timezone.now)
