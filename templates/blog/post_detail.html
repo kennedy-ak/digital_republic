@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - Digital Republic{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Post -->
+        <article class="card shadow-sm mb-2">
+            <div class="card-body">
+                <h1 class="card-title display-5 fw-bold">{{ post.title }}</h1>
+
+                <div class="text-muted mb-4">
+                    <i class="bi bi-person"></i>
+                    <a href="{% url 'user_profile' post.author.username %}" class="text-decoration-none">
+                        {{ post.author.username }}
+                    </a>
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-calendar"></i> {{ post.created_at|date:"M d, Y" }}
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-clock"></i> {{ post.get_reading_time }} min read
+                </div>
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" class="post-image" alt="{{ post.title }}">
+                {% endif %}
+
+                <div class="post-content mb-4">
+                    {{ post.content|safe }}
+                </div>
+
+                <!-- Like and Comment Stats -->
+                <div class="d-flex justify-content-between align-items-center border-top border-bottom py-3">
+                    <div>
+                        {% if user.is_authenticated %}
+                            <form method="post" action="{% url 'like_toggle' post.slug %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm {% if user_has_liked %}btn-danger{% else %}btn-outline-danger{% endif %}">
+                                    <i class="bi bi-heart{% if user_has_liked %}-fill{% endif %}"></i>
+                                    {{ like_count }} {% if like_count == 1 %}Like{% else %}Likes{% endif %}
+                                </button>
+                            </form>
+                        {% else %}
+                            <span class="text-muted">
+                                <i class="bi bi-heart"></i> {{ like_count }} {% if like_count == 1 %}Like{% else %}Likes{% endif %}
+                            </span>
+                        {% endif %}
+
+                        <span class="ms-3 text-muted">
+                            <i class="bi bi-chat"></i> {{ comments.count }} {% if comments.count == 1 %}Comment{% else %}Comments{% endif %}
+                        </span>
+                    </div>
+
+                    {% if user == post.author %}
+                        <div>
+                            <a href="{% url 'post_edit' post.slug %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <a href="{% url 'post_delete' post.slug %}" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+
+                <!-- Comments Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Comments</h5>
+            </div>
+            <div class="card-body">
+                <!-- Add Comment Form -->
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'comment_create' post.slug %}" class="mb-3">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <textarea name="content" class="form-control comment-textarea" placeholder="Write your comment..." rows="3" required id="id_content"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> Post Comment
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info">
+                        <a href="{% url 'login' %}">Login</a> to leave a comment.
+                    </div>
+                {% endif %}
+
+                <!-- Display Comments -->
+                {% if comments %}
+                    <div class="comments-list">
+                        {% for comment in comments %}
+                            <div class="comment-item border-bottom pb-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="mb-0">
+                                        <a href="{% url 'user_profile' comment.author.username %}" class="text-decoration-none">
+                                            <i class="bi bi-person-circle"></i> {{ comment.author.username }}
+                                        </a>
+                                    </h6>
+                                    <small class="text-muted">{{ comment.created_at|date:"M d, Y H:i" }}</small>
+                                </div>
+
+                                    <p class="mb-2">{{ comment.content|linebreaks }}</p>
+
+                                    {% if comment.updated_at != comment.created_at %}
+                                        <small class="text-muted fst-italic">
+                                            (edited {{ comment.updated_at|date:"M d, Y H:i" }})
+                                        </small>
+                                    {% endif %}
+
+                                    {% if user == comment.author %}
+                                        <div class="mt-2">
+                                            <a href="{% url 'comment_edit' comment.pk %}" class="btn btn-sm btn-outline-secondary">
+                                                <i class="bi bi-pencil"></i> Edit
+                                            </a>
+                                            <a href="{% url 'comment_delete' comment.pk %}" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-3">No comments yet. Be the first to comment!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

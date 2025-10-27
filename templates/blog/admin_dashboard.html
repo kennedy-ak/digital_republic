@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Digital Republic{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h2 class="mb-4"><i class="bi bi-shield-check"></i> Admin Dashboard</h2>
+
+        <!-- Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="display-4 text-warning">{{ pending_count }}</h3>
+                        <p class="text-muted mb-0">Pending Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="display-4 text-success">{{ approved_count }}</h3>
+                        <p class="text-muted mb-0">Approved Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="display-4 text-primary">{{ total_posts }}</h3>
+                        <p class="text-muted mb-0">Total Posts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="display-4 text-info">{{ published_posts }}</h3>
+                        <p class="text-muted mb-0">Published Posts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Users Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-clock-history"></i> Pending User Approvals</h4>
+            </div>
+            <div class="card-body">
+                {% if pending_users %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Registered</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for profile in pending_users %}
+                                    <tr>
+                                        <td>
+                                            <i class="bi bi-person-circle"></i> {{ profile.user.username }}
+                                        </td>
+                                        <td>{{ profile.user.email }}</td>
+                                        <td>{{ profile.created_at|date:"M d, Y H:i" }}</td>
+                                        <td>
+                                            <a href="{% url 'approve_user' profile.user.id %}" class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle"></i> Approve
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted py-3">No pending user approvals.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="/admin/" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-gear"></i> Django Admin
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-house"></i> View Site
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-info w-100">
+                            <i class="bi bi-speedometer2"></i> My Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
