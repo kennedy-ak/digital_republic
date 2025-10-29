@@ -19,11 +19,6 @@ urlpatterns = [
     # Search
     path('search/', views.search_view, name='search'),
 
-    # Comments
-    path('post/<slug:slug>/comment/', views.comment_create_view, name='comment_create'),
-    path('comment/<int:pk>/edit/', views.comment_edit_view, name='comment_edit'),
-    path('comment/<int:pk>/delete/', views.comment_delete_view, name='comment_delete'),
-
     # Likes
     path('post/<slug:slug>/like/', views.like_toggle_view, name='like_toggle'),
 

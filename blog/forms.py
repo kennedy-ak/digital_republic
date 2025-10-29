@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 from django_summernote.widgets import SummernoteWidget, SummernoteInplaceWidget
-from .models import Post, Comment
+from .models import Post
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -80,18 +80,3 @@ class PostForm(forms.ModelForm):
         }
 
 
-class CommentForm(forms.ModelForm):
-    class Meta:
-        model = Comment
-        fields = ['content']
-        widgets = {
-            'content': forms.Textarea(attrs={
-                'class': 'form-control',
-                'placeholder': 'Write your comment...',
-                'rows': 3,
-                'style': 'resize: vertical; max-height: 150px; min-height: 80px;'
-            }),
-        }
-        labels = {
-            'content': ''
-        }

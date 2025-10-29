@@ -69,9 +69,6 @@
                             </span>
                         {% endif %}
 
-                        <span class="ms-3 text-muted">
-                            <i class="bi bi-chat"></i> {{ comments.count }} {% if comments.count == 1 %}Comment{% else %}Comments{% endif %}
-                        </span>
                     </div>
 
                     {% if user == post.author %}
@@ -88,69 +85,6 @@
             </div>
         </article>
 
-                <!-- Comments Section -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Comments</h5>
-            </div>
-            <div class="card-body">
-                <!-- Add Comment Form -->
-                {% if user.is_authenticated %}
-                    <form method="post" action="{% url 'comment_create' post.slug %}" class="mb-3">
-                        {% csrf_token %}
-                        <div class="mb-2">
-                            <textarea name="content" class="form-control comment-textarea" placeholder="Write your comment..." rows="3" required id="id_content"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-send"></i> Post Comment
-                        </button>
-                    </form>
-                {% else %}
-                    <div class="alert alert-info">
-                        <a href="{% url 'login' %}">Login</a> to leave a comment.
-                    </div>
-                {% endif %}
-
-                <!-- Display Comments -->
-                {% if comments %}
-                    <div class="comments-list">
-                        {% for comment in comments %}
-                            <div class="comment-item border-bottom pb-3 mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <h6 class="mb-0">
-                                        <a href="{% url 'user_profile' comment.author.username %}" class="text-decoration-none">
-                                            <i class="bi bi-person-circle"></i> {{ comment.author.username }}
-                                        </a>
-                                    </h6>
-                                    <small class="text-muted">{{ comment.created_at|date:"M d, Y H:i" }}</small>
-                                </div>
-
-                                    <p class="mb-2">{{ comment.content|linebreaks }}</p>
-
-                                    {% if comment.updated_at != comment.created_at %}
-                                        <small class="text-muted fst-italic">
-                                            (edited {{ comment.updated_at|date:"M d, Y H:i" }})
-                                        </small>
-                                    {% endif %}
-
-                                    {% if user == comment.author %}
-                                        <div class="mt-2">
-                                            <a href="{% url 'comment_edit' comment.pk %}" class="btn btn-sm btn-outline-secondary">
-                                                <i class="bi bi-pencil"></i> Edit
-                                            </a>
-                                            <a href="{% url 'comment_delete' comment.pk %}" class="btn btn-sm btn-outline-danger">
-                                                <i class="bi bi-trash"></i> Delete
-                                            </a>
-                                        </div>
-                                    {% endif %}
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <p class="text-muted text-center py-3">No comments yet. Be the first to comment!</p>
-                {% endif %}
-            </div>
-        </div>
     </div>
 </div>
 {% endblock %}

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils import timezone
-from .models import Post, Comment, Like, UserProfile
+from .models import Post, Like, UserProfile
 
 
 @admin.register(UserProfile)
@@ -35,16 +35,6 @@ class PostAdmin(admin.ModelAdmin):
         return bool(obj.image)
     has_image.boolean = True
     has_image.short_description = 'Has Image'
-
-
-@admin.register(Comment)
-class CommentAdmin(admin.ModelAdmin):
-    list_display = ('author', 'post', 'created_at')
-    list_filter = ('created_at', 'author')
-    search_fields = ('content', 'author__username', 'post__title')
-    date_hierarchy = 'created_at'
-    ordering = ('-created_at',)
-    raw_id_fields = ('author', 'post')
 
 
 @admin.register(Like)

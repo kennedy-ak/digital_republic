@@ -28,6 +28,15 @@
                     </div>
 
                     <div class="mb-3">
+                        <label for="{{ form.category.id_for_label }}" class="form-label">Category</label>
+                        {{ form.category }}
+                        {% if form.category.errors %}
+                            <div class="text-danger small mt-1">{{ form.category.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Choose the category that best fits your post.</div>
+                    </div>
+
+                    <div class="mb-3">
                         <label for="{{ form.content.id_for_label }}" class="form-label">Content</label>
                         {{ form.content }}
                         {% if form.content.errors %}

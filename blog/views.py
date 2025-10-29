@@ -7,8 +7,8 @@ from django.db.models import Q, Count
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.utils import timezone
-from .models import Post, Comment, Like
-from .forms import UserRegistrationForm, UserLoginForm, PostForm, CommentForm
+from .models import Post, Like
+from .forms import UserRegistrationForm, UserLoginForm, PostForm
 
 
 # Authentication Views
@@ -67,7 +67,6 @@ def home_view(request):
         posts = posts.filter(category=category)
 
     posts = posts.annotate(
-        comment_count=Count('comments'),
         like_count=Count('likes')
     ).select_related('author')
 
@@ -93,19 +92,11 @@ def post_detail_view(request, slug):
     if request.user.is_authenticated:
         user_has_liked = Like.objects.filter(post=post, user=request.user).exists()
 
-    # Get comments
-    comments = post.comments.all().select_related('author')
-
     # Get like count
     like_count = post.likes.count()
 
-    # Comment form
-    comment_form = CommentForm()
-
     context = {
         'post': post,
-        'comments': comments,
-        'comment_form': comment_form,
         'user_has_liked': user_has_liked,
         'like_count': like_count,
     }
@@ -182,7 +173,6 @@ def search_view(request):
             Q(title__icontains=query) | Q(content__icontains=query),
             status='published'
         ).annotate(
-            comment_count=Count('comments'),
             like_count=Count('likes')
         ).select_related('author')
 
@@ -197,64 +187,6 @@ def search_view(request):
     }
 
     return render(request, 'blog/search_results.html', context)
-
-
-# Comment Views
-@login_required
-@require_POST
-def comment_create_view(request, slug):
-    post = get_object_or_404(Post, slug=slug)
-    form = CommentForm(request.POST)
-
-    if form.is_valid():
-        comment = form.save(commit=False)
-        comment.post = post
-        comment.author = request.user
-        comment.save()
-        messages.success(request, 'Comment added successfully!')
-    else:
-        messages.error(request, 'Error adding comment. Please try again.')
-
-    return redirect('post_detail', slug=slug)
-
-
-@login_required
-def comment_edit_view(request, pk):
-    comment = get_object_or_404(Comment, pk=pk)
-
-    # Check if user is the author
-    if comment.author != request.user:
-        messages.error(request, 'You do not have permission to edit this comment.')
-        return redirect('post_detail', slug=comment.post.slug)
-
-    if request.method == 'POST':
-        form = CommentForm(request.POST, instance=comment)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Comment updated successfully!')
-            return redirect('post_detail', slug=comment.post.slug)
-    else:
-        form = CommentForm(instance=comment)
-
-    return render(request, 'blog/comment_edit.html', {'form': form, 'comment': comment})
-
-
-@login_required
-def comment_delete_view(request, pk):
-    comment = get_object_or_404(Comment, pk=pk)
-
-    # Check if user is the author
-    if comment.author != request.user:
-        messages.error(request, 'You do not have permission to delete this comment.')
-        return redirect('post_detail', slug=comment.post.slug)
-
-    post_slug = comment.post.slug
-    if request.method == 'POST':
-        comment.delete()
-        messages.success(request, 'Comment deleted successfully!')
-        return redirect('post_detail', slug=post_slug)
-
-    return render(request, 'blog/comment_confirm_delete.html', {'comment': comment})
 
 
 # Like Views
@@ -290,7 +222,6 @@ def user_profile_view(request, username):
     user = get_object_or_404(User, username=username)
 
     posts = Post.objects.filter(author=user, status='published').annotate(
-        comment_count=Count('comments'),
         like_count=Count('likes')
     )
 
@@ -310,7 +241,6 @@ def user_profile_view(request, username):
 @login_required
 def user_dashboard_view(request):
     posts = Post.objects.filter(author=request.user).annotate(
-        comment_count=Count('comments'),
         like_count=Count('likes')
     )
 

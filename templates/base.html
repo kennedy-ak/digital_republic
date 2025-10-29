@@ -19,74 +19,75 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'home' %}">
-                <i class="bi bi-megaphone"></i> Digital Republic
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}">
-                            <i class="bi bi-house"></i> Home
-                        </a>
-                    </li>
-
-                    <!-- Search Form -->
-                    <li class="nav-item">
-                        <form class="d-flex" action="{% url 'search' %}" method="get">
-                            <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Search posts..." aria-label="Search">
-                            <button class="btn btn-outline-light btn-sm" type="submit">
-                                <i class="bi bi-search"></i>
-                            </button>
-                        </form>
-                    </li>
-
-                    {% if user.is_authenticated %}
-                        {% if user.profile.is_approved %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'post_create' %}">
-                                    <i class="bi bi-plus-circle"></i> Create Post
-                                </a>
-                            </li>
-                        {% endif %}
+    <div class="d-flex flex-column min-vh-100">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+                    <i class="bi bi-megaphone"></i> Digital Republic
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'dashboard' %}">
-                                <i class="bi bi-speedometer2"></i> Dashboard
+                            <a class="nav-link" href="{% url 'home' %}">
+                                <i class="bi bi-house"></i> Home
                             </a>
                         </li>
-                        {% if user.is_staff %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'admin_dashboard' %}">
-                                    <i class="bi bi-shield-check"></i> Admin
-                                </a>
-                            </li>
-                        {% endif %}
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-person-circle"></i> {{ user.username }}
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{% url 'user_profile' user.username %}">My Profile</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <form method="post" action="{% url 'logout' %}">
-                                        {% csrf_token %}
-                                        <button type="submit" class="dropdown-item">
-                                            <i class="bi bi-box-arrow-right"></i> Logout
-                                        </button>
-                                    </form>
+
+                        <!-- Search Form -->
+                        <li class="nav-item">
+                            <form class="d-flex" action="{% url 'search' %}" method="get">
+                                <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Search posts..." aria-label="Search">
+                                <button class="btn btn-outline-light btn-sm" type="submit">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </form>
+                        </li>
+
+                        {% if user.is_authenticated %}
+                            {% if user.profile.is_approved %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'post_create' %}">
+                                        <i class="bi bi-plus-circle"></i> Create Post
+                                    </a>
                                 </li>
-                            </ul>
-                        </li>
-                    {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            {% endif %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'dashboard' %}">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                </a>
+                            </li>
+                            {% if user.is_staff %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                                        <i class="bi bi-shield-check"></i> Admin
+                                    </a>
+                                </li>
+                            {% endif %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-person-circle"></i> {{ user.username }}
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{% url 'user_profile' user.username %}">My Profile</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="post" action="{% url 'logout' %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="dropdown-item">
+                                                <i class="bi bi-box-arrow-right"></i> Logout
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'login' %}">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login
                             </a>
                         </li>
                         <li class="nav-item">
@@ -94,43 +95,41 @@
                                 <i class="bi bi-person-plus"></i> Register
                             </a>
                         </li>
-                    {% endif %}
+                        {% endif %}
 
-                    <!-- Dark Mode Toggle -->
-                    <li class="nav-item">
-                        <button class="nav-link dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode">
-                            <i class="bi bi-moon-stars-fill" id="dark-mode-icon"></i>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Messages -->
-    {% if messages %}
-        <div class="container mt-3">
-            {% for message in messages %}
-                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <!-- Dark Mode Toggle -->
+                        <li class="nav-item">
+                            <button class="nav-link dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode">
+                                <i class="bi bi-moon-stars-fill" id="dark-mode-icon"></i>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
-            {% endfor %}
-        </div>
-    {% endif %}
+            </div>
+        </nav>
 
-    <!-- Main Content -->
-    <main class="container my-4">
-        {% block content %}{% endblock %}
-    </main>
+        <main class="container my-4 flex-grow-1">
+            {% if messages %}
+                <div class="container mt-3">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white mt-5 py-4">
-        <div class="container text-center">
-            <p class="mb-0">&copy; 2025 Digital Republic. Your Voice Matters.</p>
-            <p class="mb-0 small">Built with Django & Bootstrap 5</p>
-        </div>
-    </footer>
+        <!-- Footer -->
+        <footer class="bg-primary text-white text-center py-3 mt-auto">
+            <div class="container">
+                <p class="mb-0">&copy; 2025 Digital Republic. Lets talk</p>
+                <p class="mb-0 small">My Space</p>
+            </div>
+        </footer>
+    </div>
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
