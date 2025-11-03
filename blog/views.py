@@ -7,7 +7,7 @@ from django.db.models import Q, Count
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.utils import timezone
-from .models import Post, Like
+from .models import Post, Like, Newsletter
 from .forms import UserRegistrationForm, UserLoginForm, PostForm
 
 
@@ -223,7 +223,7 @@ def user_profile_view(request, username):
 
     posts = Post.objects.filter(author=user, status='published').annotate(
         like_count=Count('likes')
-    )
+    ).order_by('-created_at')
 
     paginator = Paginator(posts, 6)
     page_number = request.GET.get('page')
@@ -324,3 +324,110 @@ def unapprove_user_view(request, user_id):
 
     messages.success(request, f'User {user.username} has been unapproved.')
     return redirect('admin_dashboard')
+
+
+# Newsletter Views
+@require_POST
+def newsletter_subscribe_view(request):
+    """Subscribe to newsletter"""
+    from django.core.mail import send_mail
+
+    email = request.POST.get('email', '').strip()
+
+    if not email:
+        messages.error(request, 'Please provide a valid email address.')
+        return redirect('home')
+
+    # Check if email already exists
+    newsletter, created = Newsletter.objects.get_or_create(email=email)
+
+    if created:
+        # Send welcome email
+        subject = 'Welcome to Digital Republic Newsletter!'
+        message = f"""
+Hello!
+
+Thank you for subscribing to the Digital Republic newsletter! 🎉
+
+You're now part of our tech community where developers, innovators, and tech enthusiasts share their knowledge and insights.
+
+Here's what you can expect:
+✅ Latest tech articles delivered to your inbox
+✅ Insights from our community of writers
+✅ Updates on new features and content
+
+Stay tuned for our next article!
+
+---
+Digital Republic
+Where Tech Enthusiasts Share Knowledge
+
+To unsubscribe at any time, visit: https://blog.digitalrepublic.space/newsletter/unsubscribe/{email}/
+"""
+        try:
+            send_mail(
+                subject,
+                message,
+                'Digital Republic <kennedyakogokweku@gmail.com>',
+                [email],
+                fail_silently=False,
+            )
+            messages.success(request, f'Successfully subscribed! Check your email for a welcome message.')
+        except Exception as e:
+            print(f"Error sending welcome email: {e}")
+            messages.success(request, f'Successfully subscribed to our newsletter! Welcome aboard.')
+    else:
+        if newsletter.is_active:
+            messages.info(request, 'This email is already subscribed to our newsletter.')
+        else:
+            # Reactivate subscription
+            newsletter.is_active = True
+            newsletter.unsubscribed_at = None
+            newsletter.subscribed_at = timezone.now()
+            newsletter.save()
+
+            # Send reactivation email
+            subject = 'Welcome Back to Digital Republic!'
+            message = f"""
+Hello!
+
+Welcome back! Your subscription to Digital Republic newsletter has been reactivated.
+
+You'll continue receiving the latest tech articles and insights from our community of writers.
+
+Stay tuned!
+
+---
+Digital Republic
+Where Tech Enthusiasts Share Knowledge
+
+To unsubscribe, visit: https://blog.digitalrepublic.space/newsletter/unsubscribe/{email}/
+"""
+            try:
+                send_mail(
+                    subject,
+                    message,
+                    'Digital Republic <kennedyakogokweku@gmail.com>',
+                    [email],
+                    fail_silently=False,
+                )
+            except Exception as e:
+                print(f"Error sending reactivation email: {e}")
+
+            messages.success(request, 'Welcome back! Your subscription has been reactivated.')
+
+    return redirect('home')
+
+
+def newsletter_unsubscribe_view(request, email):
+    """Unsubscribe from newsletter"""
+    newsletter = get_object_or_404(Newsletter, email=email)
+
+    if request.method == 'POST':
+        newsletter.is_active = False
+        newsletter.unsubscribed_at = timezone.now()
+        newsletter.save()
+        messages.success(request, 'You have been unsubscribed from our newsletter.')
+        return redirect('home')
+
+    return render(request, 'blog/newsletter_unsubscribe.html', {'newsletter': newsletter})

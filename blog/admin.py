@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils import timezone
-from .models import Post, Like, UserProfile
+from .models import Post, Like, UserProfile, Newsletter
 
 
 @admin.register(UserProfile)
@@ -45,3 +45,23 @@ class LikeAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
     ordering = ('-created_at',)
     raw_id_fields = ('user', 'post')
+
+
+@admin.register(Newsletter)
+class NewsletterAdmin(admin.ModelAdmin):
+    list_display = ('email', 'is_active', 'subscribed_at', 'unsubscribed_at')
+    list_filter = ('is_active', 'subscribed_at')
+    search_fields = ('email',)
+    date_hierarchy = 'subscribed_at'
+    ordering = ('-subscribed_at',)
+    actions = ['activate_subscriptions', 'deactivate_subscriptions']
+
+    def activate_subscriptions(self, request, queryset):
+        updated = queryset.update(is_active=True, unsubscribed_at=None)
+        self.message_user(request, f'{updated} subscription(s) activated.')
+    activate_subscriptions.short_description = "Activate selected subscriptions"
+
+    def deactivate_subscriptions(self, request, queryset):
+        updated = queryset.update(is_active=False, unsubscribed_at=timezone.now())
+        self.message_user(request, f'{updated} subscription(s) deactivated.')
+    deactivate_subscriptions.short_description = "Deactivate selected subscriptions"

@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils.text import slugify
 from django.utils import timezone
+from django.utils.html import strip_tags
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
@@ -88,9 +89,11 @@ class Post(models.Model):
         return max(1, round(reading_time))
 
     def get_excerpt(self, length=150):
-        if len(self.content) > length:
-            return self.content[:length] + '...'
-        return self.content
+        # Strip HTML tags from content for excerpt
+        plain_text = strip_tags(self.content)
+        if len(plain_text) > length:
+            return plain_text[:length] + '...'
+        return plain_text
 
 
 class Like(models.Model):
@@ -104,3 +107,16 @@ class Like(models.Model):
 
     def __str__(self):
         return f'{self.user.username} likes {self.post.title}'
+
+
+class Newsletter(models.Model):
+    email = models.EmailField(unique=True)
+    is_active = models.BooleanField(default=True)
+    subscribed_at = models.DateTimeField(default=timezone.now)
+    unsubscribed_at = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        ordering = ['-subscribed_at']
+
+    def __str__(self):
+        return f'{self.email} - {"Active" if self.is_active else "Unsubscribed"}'

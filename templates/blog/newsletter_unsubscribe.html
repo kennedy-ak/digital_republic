@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Unsubscribe - Digital Republic{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-body text-center p-5">
+                <i class="bi bi-envelope-x display-1 text-warning mb-4"></i>
+                <h2 class="h3 fw-bold mb-3">Unsubscribe from Newsletter</h2>
+                <p class="text-muted mb-4">
+                    Are you sure you want to unsubscribe from our newsletter?
+                </p>
+                <p class="text-muted mb-4">
+                    <strong>Email:</strong> {{ newsletter.email }}
+                </p>
+                <p class="text-muted small mb-4">
+                    You will no longer receive updates about new tech articles and insights from Digital Republic.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-lg me-2">
+                        <i class="bi bi-check-circle"></i> Yes, Unsubscribe
+                    </button>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

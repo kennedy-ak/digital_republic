@@ -6,4 +6,5 @@ class BlogConfig(AppConfig):
     name = 'blog'
 
     def ready(self):
-        import blog.models  # This will register the signals
+        import blog.models  # This will register the user profile signals
+        import blog.signals  # This will register the newsletter signals

@@ -2,35 +2,41 @@
 
 /* Root Variables */
 :root {
-    --primary-color: #0d6efd;
+    --primary-color: #2c3e50;
+    --primary-light: #34495e;
+    --accent-color: #16a085;
+    --accent-light: #1abc9c;
     --secondary-color: #6c757d;
-    --success-color: #198754;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --info-color: #0dcaf0;
-    --light-color: #f8f9fa;
-    --dark-color: #212529;
-    --bg-color: #f5f5f5;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --bg-color: #f8f9fa;
     --card-bg: #ffffff;
-    --text-color: #212529;
-    --text-muted: #6c757d;
+    --text-color: #2c3e50;
+    --text-muted: #7f8c8d;
     --border-color: #dee2e6;
 }
 
 /* Dark Mode Variables */
 [data-theme="dark"] {
-    --primary-color: #4dabf7;
-    --secondary-color: #adb5bd;
-    --success-color: #51cf66;
-    --danger-color: #ff6b6b;
-    --warning-color: #ffd43b;
-    --info-color: #22b8cf;
+    --primary-color: #34495e;
+    --primary-light: #4a5f7f;
+    --accent-color: #1abc9c;
+    --accent-light: #2ecc71;
+    --secondary-color: #95a5a6;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
     --light-color: #2c2c2c;
-    --dark-color: #f8f9fa;
+    --dark-color: #ecf0f1;
     --bg-color: #1a1a1a;
     --card-bg: #2c2c2c;
-    --text-color: #f8f9fa;
-    --text-muted: #adb5bd;
+    --text-color: #ecf0f1;
+    --text-muted: #95a5a6;
     --border-color: #404040;
 }
 
@@ -47,7 +53,7 @@ body {
 
 /* Hero Section */
 .hero-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #0b5ed7 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
     color: white;
     box-shadow: 0 4px 15px rgba(0,0,0,.2);
     margin-bottom: 2rem;
@@ -91,7 +97,7 @@ body {
 }
 
 [data-theme="dark"] .hero-section {
-    background: linear-gradient(135deg, #1a4d8f 0%, #0d3a6b 100%);
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
     border: 1px solid var(--border-color);
 }
 
@@ -102,6 +108,27 @@ main {
 /* Navigation */
 .navbar {
     box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.navbar-custom {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 100%);
+}
+
+.navbar-custom .navbar-brand {
+    color: white !important;
+}
+
+.navbar-custom .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.navbar-custom .nav-link:hover {
+    color: white !important;
+}
+
+.navbar-custom .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: white;
 }
 
 .navbar-brand {
@@ -153,7 +180,7 @@ main {
 }
 
 .card-title a:hover {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 .post-card-image {
@@ -187,8 +214,54 @@ main {
 }
 
 .btn-primary:hover {
-    background-color: #0b5ed7;
-    border-color: #0a58ca;
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+/* Accent Button Styles */
+.btn-accent {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-light);
+    border-color: var(--accent-light);
+    color: white;
+}
+
+.btn-outline-accent {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* Dark Button Improvements */
+.btn-dark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-dark:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.btn-outline-dark {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
 }
 
 /* Forms */
@@ -199,8 +272,8 @@ main {
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(22, 160, 133, 0.25);
 }
 
 /* Post Content */
@@ -246,7 +319,7 @@ main {
 }
 
 .post-content blockquote {
-    border-left: 4px solid var(--primary-color);
+    border-left: 4px solid var(--accent-color);
     padding-left: 1rem;
     margin: 1.5rem 0;
     font-style: italic;
@@ -270,12 +343,12 @@ main {
 }
 
 .post-content a {
-    color: var(--primary-color);
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
 .post-content a:hover {
-    color: var(--primary-color);
+    color: var(--accent-light);
     text-decoration: none;
 }
 
@@ -355,6 +428,21 @@ main {
     color: var(--text-muted) !important;
 }
 
+/* Override Bootstrap text-primary to use accent color */
+.text-primary {
+    color: var(--accent-color) !important;
+}
+
+/* Link Colors */
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-light);
+}
+
 /* Pagination */
 .pagination {
     margin-top: 2rem;
@@ -368,7 +456,7 @@ main {
 }
 
 .page-link:hover {
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
     color: white;
     transform: translateY(-2px);
 }
@@ -382,6 +470,10 @@ main {
 footer {
     margin-top: auto;
     box-shadow: 0 -2px 4px rgba(0,0,0,.1);
+}
+
+.footer-custom {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 100%);
 }
 
 /* Alerts */
@@ -400,6 +492,27 @@ footer {
     padding: 0.35em 0.65em;
 }
 
+/* Category Badge Colors */
+.badge.bg-primary {
+    background-color: var(--accent-color) !important;
+}
+
+.badge.bg-info {
+    background-color: #3498db !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--secondary-color) !important;
+}
+
 /* Dashboard Stats Cards */
 .dashboard-stat-card {
     transition: all 0.3s ease;
@@ -411,7 +524,7 @@ footer {
 
 /* Profile */
 .bi-person-circle {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 /* Dropdown */

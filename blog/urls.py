@@ -30,4 +30,8 @@ urlpatterns = [
     path('admin-dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
     path('admin-dashboard/approve-user/<int:user_id>/', views.approve_user_view, name='approve_user'),
     path('admin-dashboard/unapprove-user/<int:user_id>/', views.unapprove_user_view, name='unapprove_user'),
+
+    # Newsletter
+    path('newsletter/subscribe/', views.newsletter_subscribe_view, name='newsletter_subscribe'),
+    path('newsletter/unsubscribe/<str:email>/', views.newsletter_unsubscribe_view, name='newsletter_unsubscribe'),
 ]
